@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оголошення</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h1>Оголошення</h1>
+
+<form method="GET" action="/" class="filters">
+    <input
+            type="text"
+            name="search"
+            placeholder="Пошук..."
+            value="<%= search %>"
+            class="input"
+    >
+
+    <select name="sort" class="input">
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Новіші</option>
+        <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Старіші</option>
+    </select>
+
+    <button type="submit" class="btn">Знайти</button>
+</form>
+
+<a href="/announcements" class="btn create-btn">Створити нове</a>
+
+<div class="cards">
+    <% announcements.forEach(a => { %>
+        <div class="card">
+            <h2><%= a.title %></h2>
+
+            <p class="desc">
+                <%= a.description.length > 100
+                        ? a.description.slice(0, 100) + '...'
+                        : a.description
+                %>
+            </p>
+
+            <p><strong>Категорія:</strong> <%= a.category %></p>
+            <p><strong>Ціна:</strong> <%= a.price %> грн</p>
+            <p><strong>Дата:</strong> <%= a.createdAt.toLocaleDateString() %></p>
+
+            <a href="/announcements/<%= a.id %>" class="btn small">Детальніше</a>
+        </div>
+    <% }) %>
+</div>
+
+<div class="pagination">
+    <% for (let i = 1; i <= pages; i++) { %>
+        <% if (i === page) { %>
+            <span class="page active"><%= i %></span>
+        <% } else { %>
+            <a
+                    class="page"
+                    href="/?search=<%= search %>&sort=<%= sort %>&page=<%= i %>"
+            >
+                <%= i %>
+            </a>
+        <% } %>
+    <% } %>
+</div>
+
+</body>
+</html>

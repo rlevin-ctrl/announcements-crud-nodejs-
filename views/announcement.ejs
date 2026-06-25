@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title><%= announcement.title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h1><%= announcement.title %></h1>
+
+<div class="announcement">
+    <p><strong>Опис:</strong> <%= announcement.description %></p>
+    <p><strong>Ціна:</strong> <%= announcement.price %> грн</p>
+    <p><strong>Категорія:</strong> <%= announcement.category %></p>
+    <p><strong>Контакти:</strong> <%= announcement.contactInfo %></p>
+    <p><strong>Створено:</strong> <%= announcement.createdAt.toLocaleString() %></p>
+
+    <a href="/" class="btn">Назад</a>
+    <button id="deleteBtn" class="btn delete">Видалити</button>
+</div>
+
+<script>
+    document.getElementById('deleteBtn').addEventListener('click', async () => {
+        if (!confirm('Точно видалити це оголошення?')) return;
+
+        const id = <%= announcement.id %>;
+
+        const res = await fetch(`/announcements/${id}`, {
+            method: 'DELETE'
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            window.location.href = '/';
+        } else {
+            alert('Помилка при видаленні');
+        }
+    });
+</script>
+
+</body>
+</html>

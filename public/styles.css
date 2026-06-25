@@ -1,0 +1,219 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.btn {
+    background: #007bff;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.create-btn {
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.card .desc {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.btn.small {
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.pagination {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.page {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 4px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: black;
+}
+
+.page.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+form input,
+form textarea,
+form select {
+    width: 60%;        
+    max-width: 400px;    
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form textarea {
+    height: 100px;
+}
+
+form button {
+    margin-top: 10px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.radio-btn {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.radio-btn:hover {
+    background: #f0f0f0;
+}
+
+.radio-btn input {
+    display: none;
+}
+
+.radio-btn.selected {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+form {
+    width: 60%;
+    max-width: 500px;
+    margin: 0 auto;
+    transform: translateX(15%);
+}
+
+form label {
+    display: block;
+    font-weight: 500;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+form button,
+a.btn {
+    display: inline-block;
+    margin: 10px 5px;
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: flex-start;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+}
+
+.announcement {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.announcement p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.announcement .btn {
+    display: inline-block;
+    background: #007bff;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-right: 10px;
+}
+
+.announcement .btn:hover {
+    background: #0056b3;
+}
+
+.announcement .btn.delete {
+    background: #dc3545;
+}
+
+.announcement .btn.delete:hover {
+    background: #b02a37;
+}

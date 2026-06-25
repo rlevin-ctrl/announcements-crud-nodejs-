@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Створити оголошення</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h1>Створити оголошення</h1>
+
+<form method="POST" action="/announcements">
+    
+    <label>Назва:</label><br>
+    <input
+            type="text"
+            name="title"
+            required
+            minlength="5"
+            value="<%= values?.title || '' %>"
+    >
+    <% if (errors?.title) { %>
+        <p style="color:red;"><%= errors.title %></p>
+    <% } %>
+    <br><br>
+
+    <!-- Опис -->
+    <label>Опис:</label><br>
+    <textarea
+            name="description"
+            required
+            minlength="10"
+    ><%= values?.description || '' %></textarea>
+    <% if (errors?.description) { %>
+        <p style="color:red;"><%= errors.description %></p>
+    <% } %>
+    <br><br>
+
+    <!-- Ціна -->
+    <label>Ціна (грн):</label><br>
+    <input
+            type="number"
+            name="price"
+            required
+            min="1"
+            value="<%= values?.price || '' %>"
+    >
+    <% if (errors?.price) { %>
+        <p style="color:red;"><%= errors.price %></p>
+    <% } %>
+    <br><br>
+
+    <!-- Категорія (radio) -->
+    <label>Категорія:</label><br>
+
+    <div class="radio-group">
+
+        <label class="radio-btn <%= values?.category === 'sale' ? 'selected' : '' %>">
+            <input
+                    type="radio"
+                    name="category"
+                    value="sale"
+                    required
+                    <%= values?.category === 'sale' ? 'checked' : '' %>
+            >
+            Продаж
+        </label>
+
+        <label class="radio-btn <%= values?.category === 'service' ? 'selected' : '' %>">
+            <input
+                    type="radio"
+                    name="category"
+                    value="service"
+                    <%= values?.category === 'service' ? 'checked' : '' %>
+            >
+            Послуги
+        </label>
+
+        <label class="radio-btn <%= values?.category === 'job' ? 'selected' : '' %>">
+            <input
+                    type="radio"
+                    name="category"
+                    value="job"
+                    <%= values?.category === 'job' ? 'checked' : '' %>
+            >
+            Робота
+        </label>
+
+        <label class="radio-btn <%= values?.category === 'other' ? 'selected' : '' %>">
+            <input
+                    type="radio"
+                    name="category"
+                    value="other"
+                    <%= values?.category === 'other' ? 'checked' : '' %>
+            >
+            Інше
+        </label>
+
+    </div>
+
+    <% if (errors?.category) { %>
+        <p style="color:red;"><%= errors.category %></p>
+    <% } %>
+    <br><br>
+    
+    <label>Контакти:</label><br>
+    <input
+            type="text"
+            name="contactInfo"
+            required
+            minlength="5"
+            value="<%= values?.contactInfo || '' %>"
+    >
+    <% if (errors?.contactInfo) { %>
+        <p style="color:red;"><%= errors.contactInfo %></p>
+    <% } %>
+    <br><br>
+
+    <div class="buttons">
+        <button type="submit" class="btn">Створити</button>
+        <a href="/" class="btn">Назад</a>
+    </div>
+
+</form>
+
+<script>
+    document.querySelectorAll('.radio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.radio-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        });
+    });
+</script>
+
+</body>
+</html>
